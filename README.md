@@ -4,19 +4,19 @@ Forecastly is a full-stack weather dashboard that turns raw weather data into a 
 
 The project follows a clean split between a Next.js frontend and an Express backend. The backend is the only component that talks to Open-Meteo, which keeps the browser free from API credentials and simplifies deployment.
 
-## Screenshots
+## Output Screens
 
 ### Home
 
-![Forecastly home screen](./screenshots/forecastly-home.png)
+![Forecastly home screen output](./screenshots/forecastly-home.png)
 
 ### City forecast
 
-![Forecastly forecast for London](./screenshots/forecastly-city-forecast.png)
+![Forecastly city forecast output for London](./screenshots/forecastly-city-forecast.png)
 
 ### City comparison
 
-![Forecastly comparison of London and Tokyo](./screenshots/forecastly-city-comparison.png)
+![Forecastly city comparison output for London and Tokyo](./screenshots/forecastly-city-comparison.png)
 
 ## What the app does
 
