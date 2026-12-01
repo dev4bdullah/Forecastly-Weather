@@ -66,6 +66,12 @@ The frontend shows both the next 24 hours and the daily outlook from that same f
 
 ## Deploying
 
+**Netlify (configured):** `netlify.toml` builds the Next.js app from `frontend/`, and `frontend/netlify/functions/api.mjs`
+serves `/api/*` on the same domain using the backend's weather services. No environment variables are needed.
+
+**Separate hosts:**
+
+
 - Set `CLIENT_ORIGIN` on the backend to your frontend URL and `NEXT_PUBLIC_API_URL` on the frontend to your API URL.
 - With `NODE_ENV=production` the recent-searches cookie is sent as `SameSite=None; Secure`, which is required when
   the frontend and backend live on different domains (HTTPS only).
