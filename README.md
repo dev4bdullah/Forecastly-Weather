@@ -66,8 +66,18 @@ The frontend shows both the next 24 hours and the daily outlook from that same f
 
 ## Deploying
 
-- Set `CLIENT_ORIGIN` on the backend to your frontend URL and `NEXT_PUBLIC_API_URL` on the frontend to your API URL.
-- With `NODE_ENV=production` the recent-searches cookie is sent as `SameSite=None; Secure`, which is required when
-  the frontend and backend live on different domains (HTTPS only).
-- Set `TRUST_PROXY=1` behind a reverse proxy so rate limiting sees real client IPs.
-- The cache and rate limiter are in memory. That suits a single instance; move them to Redis if you scale out.
+### Deploying to Vercel
+
+The repository root contains `vercel.json`, which configures one Vercel project with both services:
+
+- `/api/*` is routed to the Express backend.
+- All other paths are routed to the Next.js frontend.
+
+Import the repository into Vercel and set the project's **Root Directory** to `.` (the repository root).
+The frontend uses `/api` by default, so the app and API share one HTTPS origin. Keep `frontend/.env.local`
+unchanged for local development.
+
+For deployments on other platforms, set `CLIENT_ORIGIN` on the backend to your frontend URL and
+`NEXT_PUBLIC_API_URL` on the frontend to your API URL.
+
+The cache and rate limiter are in memory. That suits a single instance; move them to Redis if you scale out.
